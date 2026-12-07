@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏦 بانک مرکزی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ LOGIN ============ -->
+  <section class="screen active" id="screen-login">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon">🏦</div>
+        <h1>بانک مرکزی</h1>
+        <p>سیستم مدیریت مالی امن</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">ورود</button>
+        <button class="auth-tab" data-tab="register">ثبت‌نام</button>
+      </div>
+
+      <form class="auth-form active" id="form-login">
+        <div class="form-group">
+          <label>نام کاربری</label>
+          <input type="text" id="login-username" placeholder="نام کاربری" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>رمز عبور</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" placeholder="رمز عبور" autocomplete="off">
+            <button type="button" class="pw-toggle" data-target="login-password">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">ورود به حساب</button>
+      </form>
+
+      <form class="auth-form" id="form-register">
+        <div class="form-group">
+          <label>نام کاربری</label>
+          <input type="text" id="reg-username" placeholder="یک نام کاربری یکتا" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>رمز عبور</label>
+          <div class="password-wrap">
+            <input type="password" id="reg-password" placeholder="حداقل ۴ کاراکتر" autocomplete="off">
+            <button type="button" class="pw-toggle" data-target="reg-password">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>تکرار رمز عبور</label>
+          <div class="password-wrap">
+            <input type="password" id="reg-password2" placeholder="رمز را دوباره وارد کنید" autocomplete="off">
+            <button type="button" class="pw-toggle" data-target="reg-password2">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">ایجاد حساب</button>
+      </form>
+
+      <div class="auth-footer">
+        <span>© 2025 Central Bank</span>
+        <button class="dev-dot" id="dev-trigger" title=""></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="screen" id="screen-dashboard">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🏦</div>
+        <div>
+          <div class="brand-name">بانک مرکزی</div>
+          <div class="brand-sub">Central Bank · Secure</div>
+        </div>
+      </div>
+      <div class="user-chip">
+        <div>
+          <div class="user-name" id="dash-username">—</div>
+          <div class="user-role">کاربر عادی</div>
+        </div>
+        <div class="user-avatar" id="dash-avatar">?</div>
+      </div>
+    </div>
+
+    <div class="balance-card">
+      <button class="balance-eye" id="balance-eye" title="مخفی/نمایش">👁</button>
+      <div class="balance-label">موجودی حساب</div>
+      <div class="balance-amount">
+        <span id="dash-balance">۰</span>
+        <span class="unit">تومان</span>
+      </div>
+      <div class="balance-sub">
+        <span id="dash-account-num">شماره حساب: —</span>
+        <span id="dash-tx-count">۰ تراکنش</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-title"><span class="ic">💸</span> انتقال وجه</div>
+        <form class="transfer-form" id="form-transfer">
+          <div class="form-group">
+            <label>نام کاربری گیرنده</label>
+            <input type="text" id="transfer-to" placeholder="مثلاً: sara" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label>مبلغ (تومان)</label>
+            <div class="amount-input-wrap">
+              <input type="text" inputmode="numeric" id="transfer-amount" placeholder="۰" autocomplete="off">
+              <button type="button" class="max-btn" id="btn-max">همه</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>توضیح (اختیاری)</label>
+            <input type="text" id="transfer-note" placeholder="مثلاً: بابت شام" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">تأیید و انتقال</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span class="ic">📋</span> تاریخچه تراکنش‌ها
+          <span class="count" id="tx-count-badge">۰</span>
+        </div>
+        <div class="tx-list" id="tx-list"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;display:flex;justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" id="btn-logout">🚪 خروج از حساب</button>
+    </div>
+  </section>
+
+  <!-- ============ DEVELOPER PANEL ============ -->
+  <section class="screen wide" id="screen-dev">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon" style="background:linear-gradient(135deg,#e879f9,#a855f7)">⚙</div>
+        <div>
+          <div class="brand-name">Developer Panel</div>
+          <div class="brand-sub">Full system access</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="dev-badge">DEVELOPER</div>
+        <button class="btn btn-ghost btn-sm" id="dev-logout">🚪 خروج</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat dev">
+        <div class="stat-label">تعداد کاربران</div>
+        <div class="stat-value" id="dev-total-users">۰</div>
+      </div>
+      <div class="stat gold">
+        <div class="stat-label">کل پول در سیستم</div>
+        <div class="stat-value" id="dev-total-money">۰</div>
+      </div>
+      <div class="stat success">
+        <div class="stat-label">کل تراکنش‌ها</div>
+        <div class="stat-value" id="dev-total-tx">۰</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-title"><span class="ic">➕</span> افزودن کاربر جدید</div>
+      <form id="form-dev-add-user" style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end">
+        <div class="form-group">
+          <label>نام کاربری</label>
+          <input type="text" id="dev-new-username" placeholder="نام کاربری" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>رمز عبور</label>
+          <input type="password" id="dev-new-password" placeholder="رمز" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>موجودی اولیه</label>
+          <input type="text" inputmode="numeric" id="dev-new-balance" placeholder="۰" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary">ایجاد</button>
+      </form>
+      <style>
+        @media (max-width:700px){
+          #form-dev-add-user { grid-template-columns: 1fr !important; }
+        }
+      </style>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="ic">👥</span> مدیریت کاربران
+        <span class="count" id="dev-user-count">۰</span>
+      </div>
+      <div class="user-table" id="dev-user-table"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Confirm -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal">
+    <div class="modal-title" id="cf-title">تأیید</div>
+    <div class="modal-sub" id="cf-sub"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="cf-yes">تأیید</button>
+      <button class="btn btn-ghost" id="cf-no">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dev code -->
+<div class="modal-overlay" id="modal-dev">
+  <div class="modal">
+    <div class="modal-title">🔐 Developer Access</div>
+    <div class="modal-sub">کد دسترسی را وارد کنید</div>
+    <input type="password" class="code-input" id="dev-code-input" maxlength="6" placeholder="••••••" autocomplete="off">
+    <div class="modal-actions" style="margin-top:22px">
+      <button class="btn btn-primary" id="dev-code-submit">ورود</button>
+      <button class="btn btn-ghost" id="dev-code-cancel">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adjust balance -->
+<div class="modal-overlay" id="modal-adjust">
+  <div class="modal">
+    <div class="modal-title" id="adj-title">تنظیم موجودی</div>
+    <div class="modal-sub" id="adj-sub"></div>
+    <div class="form-group" style="margin-bottom:22px">
+      <label>مبلغ (تومان)</label>
+      <input type="text" inputmode="numeric" id="adj-amount" class="code-input" style="font-size:20px;letter-spacing:2px;text-align:center" placeholder="۰">
+    </div>
+    <div class="form-group" style="margin-bottom:22px">
+      <label>توضیح</label>
+      <input type="text" id="adj-note" placeholder="اختیاری">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="adj-submit">اعمال</button>
+      <button class="btn btn-ghost" id="adj-cancel">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- User history -->
+<div class="modal-overlay" id="modal-history">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-title" id="hist-title">تاریخچه</div>
+    <div class="modal-sub" id="hist-sub"></div>
+    <div class="tx-list" id="hist-list" style="max-height:400px"></div>
+    <div class="modal-actions" style="margin-top:22px">
+      <button class="btn btn-ghost" id="hist-close">بستن</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
